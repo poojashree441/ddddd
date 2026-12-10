@@ -17,8 +17,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat 'python --version'
-                bat 'python app.py'
+                bat 'C:\\Users\\student\\AppData\\Local\\Programs\\Python\\Python313\\python.exe app.py'
             }
         }
 
@@ -37,7 +36,7 @@ pipeline {
 
     post {
         success {
-            echo "Pipeline succeeded! Docker image is available in the registry."
+            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
         }
     }
 }
